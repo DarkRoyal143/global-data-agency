@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Global Data Agency</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .thank-you-section {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .thank-you-card {
+            background: var(--card-bg);
+            border-radius: 60px;
+            padding: 4rem;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--emerald);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .invoice-details {
+            background: var(--grey-50);
+            padding: 2rem;
+            border-radius: 40px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .invoice-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--grey-200);
+        }
+        
+        .invoice-row:last-child {
+            border-bottom: none;
+        }
+        
+        .next-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .step-item {
+            padding: 1.5rem;
+            background: var(--grey-50);
+            border-radius: 30px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--emerald);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 768px) {
+            .next-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .thank-you-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple navigation without CTA -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-area">
+                <div class="logo-icon">G</div>
+                <div class="logo-text-wrapper">
+                    <div class="logo-main">Global Data<span>Entry</span></div>
+                    <div class="logo-tagline">Your Long-Term Data Operations Partner</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="thank-you-section">
+            <div class="container">
+                <div class="thank-you-card">
+                    <div class="success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    
+                    <h1>Thank You for Your Payment!</h1>
+                    <p>Your transaction has been completed successfully.</p>
+                    
+                    <!-- Invoice Details (will be populated by JS) -->
+                    <div class="invoice-details" id="invoiceDetails">
+                        <div class="invoice-row">
+                            <span>Invoice ID:</span>
+                            <strong id="invoiceId">INV-20250220-123</strong>
+                        </div>
+                        <div class="invoice-row">
+                            <span>Payment ID:</span>
+                            <strong id="paymentId">pay_123456789</strong>
+                        </div>
+                        <div class="invoice-row">
+                            <span>Amount Paid:</span>
+                            <strong id="amount">$799.00</strong>
+                        </div>
+                        <div class="invoice-row">
+                            <span>Status:</span>
+                            <strong style="color: var(--emerald);">Completed</strong>
+                        </div>
+                    </div>
+                    
+                    <!-- Next Steps -->
+                    <h3>What's Next?</h3>
+                    <div class="next-steps">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <h4>Check Email</h4>
+                            <p>We've sent confirmation and invoice to your email</p>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <h4>Team Assignment</h4>
+                            <p>Your dedicated team will be assigned within 2 hours</p>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <h4>Kickoff Call</h4>
+                            <p>Schedule your project kickoff call</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                        <button class="btn btn-primary" onclick="window.print()">
+                            <i class="fas fa-download"></i> Download Invoice
+                        </button>
+                        <a href="https://wa.me/919549077795" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                        </a>
+                    </div>
+                    
+                    <p style="margin-top: 2rem; opacity: 0.7;">
+                        <i class="fas fa-clock"></i> Your client portal access will be emailed within 30 minutes
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const paymentId = urlParams.get('payment_id') || 'pay_' + Math.random().toString(36).substr(2, 9);
+        const amount = urlParams.get('amount') || '$799.00';
+        
+        // Generate invoice ID
+        const date = new Date();
+        const invoiceId = 'INV-' + date.getFullYear().toString().substr(-2) + 
+                         (date.getMonth()+1).toString().padStart(2,'0') + 
+                         date.getDate().toString().padStart(2,'0') + 
+                         '-' + Math.floor(Math.random()*1000);
+        
+        // Display details
+        document.getElementById('invoiceId').textContent = invoiceId;
+        document.getElementById('paymentId').textContent = paymentId;
+        document.getElementById('amount').textContent = amount;
+        
+        // Save to localStorage
+        const transaction = {
+            invoiceId: invoiceId,
+            paymentId: paymentId,
+            amount: amount,
+            date: new Date().toISOString(),
+            status: 'completed'
+        };
+        
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+        transactions.push(transaction);
+        localStorage.setItem('transactions', JSON.stringify(transactions));
+    </script>
+</body>
+</html>

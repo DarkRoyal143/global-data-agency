@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans | Global Data Entry Agency</title>
+    <meta name="description" content="Transparent pricing for enterprise data services: Starter $299, Growth $799, Scale $1,999, Enterprise Custom. Monthly retainers with SLAs.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pricing-header {
+            text-align: center;
+            padding: 4rem 0 2rem;
+        }
+        
+        .pricing-toggle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--grey-300);
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--emerald);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .discount-badge {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+        }
+        
+        .pricing-grid-detailed {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .price-card-detailed {
+            background: var(--card-bg);
+            border-radius: 40px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            border: 1px solid var(--grey-200);
+            transition: transform 0.3s;
+        }
+        
+        .price-card-detailed:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .price-card-detailed.popular {
+            border: 2px solid var(--emerald);
+            transform: scale(1.05);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--emerald);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .plan-name {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--emerald);
+            margin: 1.5rem 0;
+        }
+        
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--grey-300);
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .plan-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--grey-200);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .plan-features li i {
+            color: var(--emerald);
+        }
+        
+        .bulk-discount-banner {
+            background: linear-gradient(135deg, var(--emerald) 0%, #1a8b68 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 60px;
+            text-align: center;
+            margin: 4rem 0;
+        }
+        
+        .bulk-discount-banner h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .bulk-discount-banner .discount-code {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+        
+        .enterprise-cta {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 4rem;
+            background: var(--grey-50);
+            border-radius: 60px;
+        }
+        
+        @media (max-width: 1024px) {
+            .pricing-grid-detailed {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .pricing-grid-detailed {
+                grid-template-columns: 1fr;
+            }
+            
+            .price-card-detailed.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Same navigation -->
+    <nav class="navbar">
+        <!-- ... same ... -->
+    </nav>
+
+    <main>
+        <section class="pricing-header">
+            <div class="container">
+                <h1>Simple, Transparent <span class="text-gradient">Pricing</span></h1>
+                <p>Monthly retainers with no hidden fees. Cancel anytime.</p>
+            </div>
+        </section>
+
+        <!-- Pricing Toggle -->
+        <div class="container">
+            <div class="pricing-toggle">
+                <span>Monthly</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="pricingToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span>Yearly <span class="discount-badge">Save 20%</span></span>
+            </div>
+        </div>
+
+        <!-- Pricing Grid -->
+        <section class="container">
+            <div class="pricing-grid-detailed">
+                <!-- Starter Plan -->
+                <div class="price-card-detailed">
+                    <div class="plan-name">Starter</div>
+                    <div class="plan-price price-monthly">$299<span>/mo</span></div>
+                    <div class="plan-price price-yearly" style="display: none;">$239<span>/mo</span></div>
+                    
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Up to 600 records/month</li>
+                        <li><i class="fas fa-check"></i> Dedicated project manager</li>
+                        <li><i class="fas fa-check"></i> 99.9% accuracy guarantee</li>
+                        <li><i class="fas fa-check"></i> NDA included</li>
+                        <li><i class="fas fa-check"></i> Basic reporting</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                        <li><i class="fas fa-check"></i> 48-hour turnaround</li>
+                    </ul>
+                    
+                    <button class="btn btn-primary btn-block pay-now-btn" data-amount="299" data-plan="Starter">
+                        Pay with Razorpay
+                    </button>
+                </div>
+
+                <!-- Growth Plan (Popular) -->
+                <div class="price-card-detailed popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-name">Growth</div>
+                    <div class="plan-price price-monthly">$799<span>/mo</span></div>
+                    <div class="plan-price price-yearly" style="display: none;">$639<span>/mo</span></div>
+                    
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Up to 2,500 records/month</li>
+                        <li><i class="fas fa-check"></i> Dedicated project manager</li>
+                        <li><i class="fas fa-check"></i> 99.9% accuracy guarantee</li>
+                        <li><i class="fas fa-check"></i> NDA & SLA included</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Weekly reporting</li>
+                        <li><i class="fas fa-check"></i> 24-hour turnaround</li>
+                        <li><i class="fas fa-check"></i> CRM integration</li>
+                    </ul>
+                    
+                    <button class="btn btn-primary btn-block pay-now-btn" data-amount="799" data-plan="Growth">
+                        Pay with Razorpay
+                    </button>
+                </div>
+
+                <!-- Scale Plan -->
+                <div class="price-card-detailed">
+                    <div class="plan-name">Scale</div>
+                    <div class="plan-price price-monthly">$1,999<span>/mo</span></div>
+                    <div class="plan-price price-yearly" style="display: none;">$1,599<span>/mo</span></div>
+                    
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Up to 8,000 records/month</li>
+                        <li><i class="fas fa-check"></i> Dedicated team of 3</li>
+                        <li><i class="fas fa-check"></i> 99.9% accuracy guarantee</li>
+                        <li><i class="fas fa-check"></i> NDA & SLA included</li>
+                        <li><i class="fas fa-check"></i> 24/7 priority support</li>
+                        <li><i class="fas fa-check"></i> Daily reporting</li>
+                        <li><i class="fas fa-check"></i> 12-hour turnaround</li>
+                        <li><i class="fas fa-check"></i> API access</li>
+                        <li><i class="fas fa-check"></i> Custom workflows</li>
+                    </ul>
+                    
+                    <button class="btn btn-primary btn-block pay-now-btn" data-amount="1999" data-plan="Scale">
+                        Pay with Razorpay
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="price-card-detailed">
+                    <div class="plan-name">Enterprise</div>
+                    <div class="plan-price">Custom</div>
+                    
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited records</li>
+                        <li><i class="fas fa-check"></i> Dedicated team of 5+</li>
+                        <li><i class="fas fa-check"></i> Custom SLA guarantees</li>
+                        <li><i class="fas fa-check"></i> Advanced security & compliance</li>
+                        <li><i class="fas fa-check"></i> 24/7 dedicated support</li>
+                        <li><i class="fas fa-check"></i> Real-time dashboard</li>
+                        <li><i class="fas fa-check"></i> Custom API integration</li>
+                        <li><i class="fas fa-check"></i> On-site training</li>
+                    </ul>
+                    
+                    <a href="contact.html" class="btn btn-outline btn-block">Contact Sales</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bulk Discount Banner -->
+        <section class="container">
+            <div class="bulk-discount-banner">
+                <h3>Volume Discounts Available</h3>
+                <p>Save more when you commit to longer terms or higher volumes</p>
+                <div class="discount-code">10% off for 6-month commit · 20% off for 12-month commit</div>
+            </div>
+        </section>
+
+        <!-- Enterprise CTA -->
+        <section class="container">
+            <div class="enterprise-cta">
+                <h2>Need a Custom Solution?</h2>
+                <p>Get a tailored plan with dedicated team, custom workflows, and enterprise SLAs</p>
+                <a href="contact.html" class="btn btn-primary btn-large">Book Strategy Call</a>
+            </div>
+        </section>
+
+        <!-- Trust Badges -->
+        <section class="container">
+            <div class="trust-strip">
+                <span class="trust-item"><i class="fas fa-shield-alt"></i> NDA Available</span>
+                <span class="trust-item"><i class="fas fa-lock"></i> Razorpay Secure</span>
+                <span class="trust-item"><i class="fas fa-file-invoice"></i> Auto Invoicing</span>
+                <span class="trust-item"><i class="fas fa-headset"></i> 24/7 Support</span>
+                <span class="trust-item"><i class="fas fa-undo"></i> Money-back Guarantee</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/razorpay-integration.js"></script>
+</body>
+</html>

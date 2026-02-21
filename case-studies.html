@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies | Global Data Agency Success Stories</title>
+    <meta name="description" content="Real results from our clients: 380% increase in leads, 90% time savings, 60% cost reduction. See how we've helped businesses scale.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .case-study-full {
+            padding: 5rem 0;
+        }
+        
+        .industry-filter {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            border: 1px solid var(--grey-200);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--emerald);
+            color: white;
+            border-color: var(--emerald);
+        }
+        
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .case-study-item {
+            background: var(--card-bg);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s;
+        }
+        
+        .case-study-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .case-study-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--deep-navy) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .case-study-content {
+            padding: 2rem;
+        }
+        
+        .industry-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(14, 107, 78, 0.1);
+            color: var(--emerald);
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--grey-200);
+            border-bottom: 1px solid var(--grey-200);
+        }
+        
+        .result-item {
+            text-align: center;
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--emerald);
+        }
+        
+        .result-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .before-after-comparison {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: var(--grey-50);
+            border-radius: 20px;
+        }
+        
+        .comparison-item {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .comparison-label {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison-value {
+            font-size: 1.5rem;
+            color: var(--emerald);
+        }
+        
+        .comparison-before .comparison-value {
+            color: #ef4444;
+        }
+        
+        .excel-mockup {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+            font-family: monospace;
+        }
+        
+        .excel-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .excel-header {
+            font-weight: 700;
+            background: var(--emerald);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .case-study-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Same navigation -->
+    <nav class="navbar">
+        <!-- ... same as index.html ... -->
+        <div class="nav-container">
+            <div class="logo-area">
+                <div class="logo-icon">G</div>
+                <div class="logo-text-wrapper">
+                    <div class="logo-main">Global Data<span>Entry</span></div>
+                    <div class="logo-tagline">Your Long-Term Data Operations Partner</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="case-studies.html" class="active">Case Studies</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="contact.html">Hire</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Success <span class="text-gradient">Stories</span></h1>
+                <p>Real results from real clients across industries</p>
+            </div>
+        </section>
+
+        <!-- Industry Filter -->
+        <section class="case-study-full">
+            <div class="container">
+                <div class="industry-filter">
+                    <button class="filter-btn active" data-filter="all">All Industries</button>
+                    <button class="filter-btn" data-filter="saas">SaaS</button>
+                    <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+                    <button class="filter-btn" data-filter="realestate">Real Estate</button>
+                    <button class="filter-btn" data-filter="healthcare">Healthcare</button>
+                    <button class="filter-btn" data-filter="legal">Legal</button>
+                </div>
+
+                <!-- Case Study 1: SaaS Company -->
+                <div class="case-study-item" data-industry="saas">
+                    <div class="case-study-image">
+                        <div class="excel-mockup" style="background: rgba(255,255,255,0.1);">
+                            <div class="excel-row excel-header">
+                                <span>Company</span><span>Leads/Month</span><span>Conversion</span><span>Revenue</span>
+                            </div>
+                            <div class="excel-row">
+                                <span>Before</span><span>200</span><span>2%</span><span>$40K</span>
+                            </div>
+                            <div class="excel-row" style="color: var(--emerald); font-weight: bold;">
+                                <span>After</span><span>950</span><span>5%</span><span>$237K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="case-study-content">
+                        <span class="industry-tag">SaaS · B2B Tech</span>
+                        <h2>Lead Generation Boosts SQLs by 380%</h2>
+                        
+                        <div class="before-after-comparison">
+                            <div class="comparison-item comparison-before">
+                                <div class="comparison-label">Before</div>
+                                <div class="comparison-value">50 leads/week</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">After</div>
+                                <div class="comparison-value">240 leads/week</div>
+                            </div>
+                        </div>
+                        
+                        <p>A B2B SaaS company needed quality leads for their enterprise software. We provided targeted lead lists with decision-maker contacts and verification.</p>
+                        
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <div class="result-value">380%</div>
+                                <div class="result-label">Pipeline Growth</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value">$1.2M</div>
+                                <div class="result-label">New Revenue</div>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn btn-outline">View Full Case Study</a>
+                    </div>
+                </div>
+
+                <!-- Case Study 2: Real Estate -->
+                <div class="case-study-item" data-industry="realestate">
+                    <div class="case-study-image">
+                        <div style="text-align: center; color: white;">
+                            <i class="fas fa-building" style="font-size: 3rem;"></i>
+                            <p>Property Data Migration</p>
+                        </div>
+                    </div>
+                    <div class="case-study-content">
+                        <span class="industry-tag">Real Estate · Property Management</span>
+                        <h2>90% Time Reduction in Data Entry</h2>
+                        
+                        <div class="before-after-comparison">
+                            <div class="comparison-item comparison-before">
+                                <div class="comparison-label">Manual</div>
+                                <div class="comparison-value">100 hrs/week</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Automated</div>
+                                <div class="comparison-value">10 hrs/week</div>
+                            </div>
+                        </div>
+                        
+                        <p>A real estate agency with 5,000+ property listings needed data entry and CRM integration. We automated their workflow with 99.9% accuracy.</p>
+                        
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <div class="result-value">90%</div>
+                                <div class="result-label">Time Saved</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value">$60K</div>
+                                <div class="result-label">Annual Savings</div>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn btn-outline">View Full Case Study</a>
+                    </div>
+                </div>
+
+                <!-- Case Study 3: Healthcare -->
+                <div class="case-study-item" data-industry="healthcare">
+                    <div class="case-study-image">
+                        <i class="fas fa-hospital" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="case-study-content">
+                        <span class="industry-tag">Healthcare · HIPAA Compliant</span>
+                        <h2>Medical Record Digitization</h2>
+                        
+                        <div class="before-after-comparison">
+                            <div class="comparison-item comparison-before">
+                                <div class="comparison-label">Manual Entry</div>
+                                <div class="comparison-value">5 days</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Our Service</div>
+                                <div class="comparison-value">4 hours</div>
+                            </div>
+                        </div>
+                        
+                        <p>A healthcare provider needed 50,000+ patient records digitized with HIPAA compliance. We delivered with 100% accuracy and full security.</p>
+                        
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <div class="result-value">50K</div>
+                                <div class="result-label">Records Processed</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value">99.9%</div>
+                                <div class="result-label">Accuracy</div>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn btn-outline">View Full Case Study</a>
+                    </div>
+                </div>
+
+                <!-- Case Study 4: E-commerce -->
+                <div class="case-study-item" data-industry="ecommerce">
+                    <div class="case-study-image">
+                        <i class="fas fa-shopping-cart" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="case-study-content">
+                        <span class="industry-tag">E-commerce · Product Data</span>
+                        <h2>Product Catalog Enrichment</h2>
+                        
+                        <div class="before-after-comparison">
+                            <div class="comparison-item comparison-before">
+                                <div class="comparison-label">Products Listed</div>
+                                <div class="comparison-value">500</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">After</div>
+                                <div class="comparison-value">5,000</div>
+                            </div>
+                        </div>
+                        
+                        <p>An e-commerce brand needed product data enrichment with images, descriptions, and attributes. We scaled their catalog 10x in 3 months.</p>
+                        
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <div class="result-value">10x</div>
+                                <div class="result-label">Catalog Growth</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value">150%</div>
+                                <div class="result-label">Sales Increase</div>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn btn-outline">View Full Case Study</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Excel Preview Mockup Section -->
+        <section class="excel-preview-section">
+            <div class="container">
+                <h2 class="section-title">Data Quality <span class="text-gradient">You Can See</span></h2>
+                
+                <div class="excel-mockup-large">
+                    <div class="excel-toolbar">
+                        <span>File</span> <span>Edit</span> <span>View</span> <span>Data</span>
+                    </div>
+                    <div class="excel-grid">
+                        <div class="excel-row header">
+                            <div>ID</div><div>Name</div><div>Email</div><div>Company</div><div>Status</div>
+                        </div>
+                        <div class="excel-row">
+                            <div>001</div><div>John Smith</div><div>john@tech.com</div><div>TechCorp</div><div>✓ Verified</div>
+                        </div>
+                        <div class="excel-row">
+                            <div>002</div><div>Sarah Jones</div><div>sarah@health.io</div><div>HealthPlus</div><div>✓ Verified</div>
+                        </div>
+                        <div class="excel-row">
+                            <div>003</div><div>Mike Chen</div><div>mike@legal.com</div><div>LegalEagle</div><div>✓ Verified</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Industry filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                document.querySelectorAll('.case-study-item').forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-industry') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

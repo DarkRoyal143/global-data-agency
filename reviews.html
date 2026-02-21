@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Reviews | Global Data Agency</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .review-card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .review-rating {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .review-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--emerald);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .author-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--grey-200);
+        }
+        
+        .review-country {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .screenshot-proof {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--grey-50);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .video-testimonials {
+            margin: 5rem 0;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .video-placeholder {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--deep-navy) 100%);
+            border-radius: 24px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .video-placeholder:hover {
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 1024px) {
+            .reviews-grid,
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .reviews-grid,
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Same navigation -->
+    <nav class="navbar">
+        <!-- ... same ... -->
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>What Our <span class="text-gradient">Clients Say</span></h1>
+                <p>Trusted by 100+ companies worldwide</p>
+            </div>
+        </section>
+
+        <!-- Overall Rating -->
+        <section class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <div style="font-size: 3rem; color: #fbbf24;">★★★★★</div>
+                <div style="font-size: 2rem; font-weight: 700;">4.9/5</div>
+                <p>Based on 250+ verified reviews</p>
+            </div>
+        </section>
+
+        <!-- Reviews Grid -->
+        <section class="container">
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"Global Data Entry has transformed our lead generation process. The quality of data is exceptional and the team is incredibly responsive."</p>
+                    
+                    <div class="review-author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-info">
+                            <h4>John Davis</h4>
+                            <p>CEO, TechCorp</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-meta">
+                        <div class="review-country">
+                            <span>🇺🇸</span> United States
+                        </div>
+                        <span>3 months ago</span>
+                    </div>
+                    
+                    <div class="screenshot-proof">
+                        <i class="fas fa-check-circle" style="color: var(--emerald);"></i>
+                        Verified Client · Screenshot available
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"The dedicated team model is a game-changer. We've scaled our data operations without hiring in-house. Highly recommended!"</p>
+                    
+                    <div class="review-author">
+                        <div class="author-avatar">SW</div>
+                        <div class="author-info">
+                            <h4>Sarah Williams</h4>
+                            <p>COO, HealthPlus</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-meta">
+                        <div class="review-country">
+                            <span>🇬🇧</span> United Kingdom
+                        </div>
+                        <span>2 months ago</span>
+                    </div>
+                    
+                    <div class="screenshot-proof">
+                        <i class="fas fa-check-circle" style="color: var(--emerald);"></i>
+                        Verified Client · Screenshot available
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"HIPAA compliance was our biggest concern. Global Data Agency exceeded our expectations with security and accuracy."</p>
+                    
+                    <div class="review-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info">
+                            <h4>Dr. Michael Chen</h4>
+                            <p>Medical Director</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-meta">
+                        <div class="review-country">
+                            <span>🇨🇦</span> Canada
+                        </div>
+                        <span>1 month ago</span>
+                    </div>
+                    
+                    <div class="screenshot-proof">
+                        <i class="fas fa-check-circle" style="color: var(--emerald);"></i>
+                        Verified Client · Screenshot available
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"We saved 60% on operational costs by outsourcing our data entry. The ROI was visible within the first month."</p>
+                    
+                    <div class="review-author">
+                        <div class="author-avatar">RL</div>
+                        <div class="author-info">
+                            <h4>Robert Lee</h4>
+                            <p>Founder, EcomScale</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-meta">
+                        <div class="review-country">
+                            <span>🇦🇺</span> Australia
+                        </div>
+                        <span>2 weeks ago</span>
+                    </div>
+                    
+                    <div class="screenshot-proof">
+                        <i class="fas fa-check-circle" style="color: var(--emerald);"></i>
+                        Verified Client · Screenshot available
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"The accuracy rate is phenomenal. We haven't found any errors in the data provided over 6 months of partnership."</p>
+                    
+                    <div class="review-author">
+                        <div class="author-avatar">AK</div>
+                        <div class="author-info">
+                            <h4>Anita Kumar</h4>
+                            <p>Data Director, LegalEagle</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-meta">
+                        <div class="review-country">
+                            <span>🇦🇪</span> UAE
+                        </div>
+                        <span>1 week ago</span>
+                    </div>
+                    
+                    <div class="screenshot-proof">
+                        <i class="fas fa-check-circle" style="color: var(--emerald);"></i>
+                        Verified Client · Screenshot available
+                    </div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"Their lead generation lists are better than what we got from expensive tools. Verified contacts with 95% accuracy."</p>
+                    
+                    <div class="review-author">
+                        <div class="author-avatar">TM</div>
+                        <div class="author-info">
+                            <h4>Tom Martinez</h4>
+                            <p>Sales VP, SaaSFlow</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-meta">
+                        <div class="review-country">
+                            <span>🇺🇸</span> Texas, USA
+                        </div>
+                        <span>3 days ago</span>
+                    </div>
+                    
+                    <div class="screenshot-proof">
+                        <i class="fas fa-check-circle" style="color: var(--emerald);"></i>
+                        Verified Client · Screenshot available
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Testimonials -->
+        <section class="video-testimonials">
+            <div class="container">
+                <h2 class="section-title">Video <span class="text-gradient">Testimonials</span></h2>
+                
+                <div class="video-grid">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trustpilot-style Widget -->
+        <section class="container">
+            <div style="background: var(--grey-50); border-radius: 48px; padding: 3rem; text-align: center;">
+                <h3>Rated Excellent on Trustpilot</h3>
+                <div style="font-size: 2rem; color: #00b67a; margin: 1rem 0;">★★★★★ 4.9</div>
+                <p>Based on 250+ reviews</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
